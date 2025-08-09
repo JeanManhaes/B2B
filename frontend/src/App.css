@@ -80,27 +80,33 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--container-padding);
+  width: 100%;
 }
 
 .section-padding {
   padding: var(--section-padding);
 }
 
-/* Typography */
+/* Typography - Better mobile scaling */
 .section-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 1.5rem;
   color: var(--gray-900);
+  word-wrap: break-word;
+  -webkit-hyphens: auto;
+  -moz-hyphens: auto;
+  hyphens: auto;
 }
 
 .section-description {
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
   color: var(--gray-600);
   max-width: 600px;
   margin: 0 auto 3rem;
   text-align: center;
+  line-height: 1.6;
 }
 
 .gradient-text {
@@ -108,6 +114,7 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent; /* Fallback for browsers that don't support background-clip */
 }
 
 .section-header {
