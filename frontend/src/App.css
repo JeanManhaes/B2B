@@ -122,7 +122,7 @@ body {
   margin-bottom: 4rem;
 }
 
-/* Header */
+/* Header - Enhanced mobile support */
 .header {
   position: fixed;
   top: 0;
@@ -130,13 +130,18 @@ body {
   right: 0;
   z-index: 1000;
   background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
 
 .header.scrolled {
   background: rgba(255, 255, 255, 0.98);
+  -webkit-box-shadow: var(--shadow-lg);
+  -moz-box-shadow: var(--shadow-lg);
   box-shadow: var(--shadow-lg);
 }
 
@@ -145,13 +150,15 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem var(--container-padding);
+  min-height: 70px;
 }
 
 .logo-placeholder {
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
   font-weight: 700;
   display: flex;
   gap: 0.25rem;
+  flex-shrink: 0;
 }
 
 .nav ul {
@@ -159,6 +166,8 @@ body {
   gap: 2rem;
   list-style: none;
   align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
 .nav button {
@@ -167,7 +176,11 @@ body {
   color: var(--gray-700);
   font-weight: 500;
   cursor: pointer;
+  -webkit-transition: color 0.3s ease;
+  -moz-transition: color 0.3s ease;
   transition: color 0.3s ease;
+  padding: 0.5rem;
+  white-space: nowrap;
 }
 
 .nav button:hover {
@@ -187,6 +200,10 @@ body {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
 }
 
 .mobile-actions {
