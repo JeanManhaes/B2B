@@ -49,7 +49,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Mouse follower effect */
+/* Mouse follower effect - Cross-browser compatible */
 .mouse-follower {
   position: fixed;
   width: 20px;
@@ -59,8 +59,20 @@ body {
   pointer-events: none;
   z-index: 9999;
   opacity: 0.6;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
+  -webkit-transition: opacity 0.3s ease;
+  -moz-transition: opacity 0.3s ease;
   transition: opacity 0.3s ease;
+}
+
+/* Hide mouse follower on mobile devices */
+@media (hover: none) and (pointer: coarse) {
+  .mouse-follower {
+    display: none;
+  }
 }
 
 /* Container and layout */
